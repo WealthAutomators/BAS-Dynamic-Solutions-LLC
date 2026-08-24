@@ -2,69 +2,77 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { motion } from "framer-motion";
 import { categories } from "@/data/categories";
 import { Container } from "@/components/ui/container";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { cn } from "@/lib/utils";
 
-const homepageCategorySlugs = [
-  "electronics",
-  "home-kitchen",
-  "bathroom",
-  "educational-toys",
-  "pet-supplies",
-  "beauty",
-  "sports-outdoors",
-  "office-supplies",
-  "fashion-accessories",
-  "baby-products",
-];
-
-const gradientOverlays = [
-  "from-violet-600/80 to-purple-900/60",
-  "from-amber-500/80 to-orange-600/60",
-  "from-pink-500/80 to-rose-600/60",
-  "from-blue-500/80 to-indigo-600/60",
-  "from-emerald-500/80 to-teal-600/60",
-  "from-fuchsia-500/80 to-purple-600/60",
-  "from-cyan-500/80 to-blue-600/60",
-  "from-orange-500/80 to-red-500/60",
-  "from-rose-500/80 to-pink-600/60",
-  "from-lime-500/80 to-green-600/60",
-];
+const spanMap: Record<string, string> = {
+  electronics: "md:col-span-2 md:row-span-2",
+  "home-kitchen": "md:col-span-2",
+  workspace: "",
+  bathroom: "",
+  beauty: "md:col-span-2",
+  family: "",
+  sports: "",
+  outdoor: "md:col-span-2",
+  pets: "",
+  travel: "",
+  wellness: "md:col-span-2",
+  "toys-games": "",
+};
 
 export function CategoryCarousel() {
-  const homepageCategories = categories.filter((c) => homepageCategorySlugs.includes(c.slug));
-
   return (
-    <section className="py-8 md:py-10">
+    <section className="py-12 md:py-16">
       <Container>
-        <SectionHeading title="Shop by Category" centered />
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 lg:gap-5">
-          {homepageCategories.map((category, index) => (
-            <Link
+        <div className="mb-8 flex items-end justify-between gap-4">
+          <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">
+            EXPLORE BY CATEGORY
+          </h2>
+          <Link href="/categories" className="hidden text-sm font-medium text-primary hover:underline sm:inline">
+            View all →
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4 lg:auto-rows-[140px]">
+          {categories.map((category, index) => (
+            <motion.div
               key={category.id}
-              href={`/categories/${category.slug}`}
-              className="group relative overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+              className={cn(spanMap[category.slug] || "")}
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.35, delay: (index % 6) * 0.04 }}
             >
-              <div className="relative aspect-[4/3] overflow-hidden">
+              <Link
+                href={`/categories/${category.slug}`}
+                className="group relative flex h-full min-h-[130px] overflow-hidden rounded-[12px] border border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
+              >
                 <Image
                   src={category.image}
                   alt={category.name}
                   fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
-                  sizes="(max-width: 768px) 50vw, 20vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 768px) 50vw, 25vw"
                 />
-                <div
-                  className={`absolute inset-0 bg-gradient-to-t ${gradientOverlays[index % gradientOverlays.length]} opacity-0 transition-opacity duration-300 group-hover:opacity-100`}
-                />
-                <div className="absolute inset-0 flex items-end p-4">
-                  <span className="text-sm font-semibold text-white drop-shadow-md transition-transform duration-300 group-hover:translate-y-0 md:text-base">
-                    {category.name}
+                <div className="absolute inset-0 bg-gradient-to-t from-secondary/85 via-secondary/35 to-transparent" />
+                <div className="relative mt-auto flex w-full items-end justify-between gap-2 p-3 md:p-4">
+                  <div>
+                    <p className="font-display text-sm font-semibold text-white md:text-base">
+                      {category.name}
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-white/70">
+                      {category.productCount} products
+                    </p>
+                  </div>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-[8px] bg-white/15 text-white backdrop-blur-sm transition-colors group-hover:bg-primary">
+                    <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-              </div>
-            </Link>
+              </Link>
+            </motion.div>
           ))}
         </div>
       </Container>

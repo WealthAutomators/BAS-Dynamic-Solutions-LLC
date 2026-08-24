@@ -9,7 +9,8 @@ const badgeVariants = cva(
       variant: {
         default: "bg-primary text-white",
         secondary: "bg-muted text-muted-foreground",
-        sale: "bg-accent text-white",
+        sale: "bg-highlight text-white",
+        success: "bg-accent text-white",
         outline: "border border-border text-foreground",
       },
     },

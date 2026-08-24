@@ -1,20 +1,135 @@
-import {
-  Feature,
-  HeroSlide,
-  PromoBanner,
-} from "@/types";
+import { Feature, HeroSlide, PromoBanner } from "@/types";
 
 export const heroSlides: HeroSlide[] = [
   {
     id: "1",
     image: "/hero/hero-1.jpg",
-    headline: "Everything Your Home Needs, All in One Place.",
+    headline: "SMARTER FINDS.\nBETTER EVERYDAY.",
     description:
-      "Shop electronics, home essentials, toys, beauty products, kitchen accessories and more at prices you'll love.",
-    ctaText: "Shop Collection",
+      "Discover practical products, smart upgrades and everyday essentials selected for modern living.",
+    ctaText: "EXPLORE PRODUCTS",
     ctaLink: "/shop",
-    secondaryCtaText: "Today's Deals",
-    secondaryCtaLink: "/shop?sale=true",
+    secondaryCtaText: "VIEW NEW ARRIVALS",
+    secondaryCtaLink: "/new-arrivals",
+  },
+];
+
+export const heroModules = [
+  {
+    id: "m1",
+    image: "/hero/module-1.jpg",
+    category: "Workspace",
+    label: "Desk clarity +42%",
+    href: "/categories/workspace",
+  },
+  {
+    id: "m2",
+    image: "/hero/module-2.jpg",
+    category: "Travel",
+    label: "Pack lighter, go further",
+    href: "/categories/travel",
+  },
+  {
+    id: "m3",
+    image: "/hero/module-3.jpg",
+    category: "Wellness",
+    label: "Recovery in minutes",
+    href: "/categories/wellness",
+  },
+  {
+    id: "m4",
+    image: "/hero/module-4.jpg",
+    category: "Home",
+    label: "Everyday upgrades",
+    href: "/categories/home-kitchen",
+  },
+];
+
+export const systemRail = [
+  { label: "Home & Living", href: "/categories/home-kitchen" },
+  { label: "Tech", href: "/categories/electronics" },
+  { label: "Workspace", href: "/categories/workspace" },
+  { label: "Family", href: "/categories/family" },
+  { label: "Outdoor", href: "/categories/outdoor" },
+  { label: "Wellness", href: "/categories/wellness" },
+  { label: "More", href: "/categories" },
+];
+
+export const lifestyleCards = [
+  {
+    id: "home",
+    title: "Home",
+    description: "Practical upgrades for kitchens, baths, and shared spaces.",
+    image: "/banners/lifestyle-home.jpg",
+    href: "/categories/home-kitchen",
+    span: "lg:col-span-2 lg:row-span-2",
+  },
+  {
+    id: "work",
+    title: "Work",
+    description: "Modular tools for focused, cleaner desks.",
+    image: "/banners/lifestyle-work.jpg",
+    href: "/categories/workspace",
+    span: "lg:col-span-1",
+  },
+  {
+    id: "travel",
+    title: "Travel",
+    description: "Pack smarter for every trip.",
+    image: "/banners/lifestyle-travel.jpg",
+    href: "/categories/travel",
+    span: "lg:col-span-1",
+  },
+  {
+    id: "family",
+    title: "Family",
+    description: "Thoughtful finds for kids and parents.",
+    image: "/banners/lifestyle-family.jpg",
+    href: "/categories/family",
+    span: "lg:col-span-1",
+  },
+  {
+    id: "fitness",
+    title: "Fitness",
+    description: "Gear that keeps pace with your routine.",
+    image: "/banners/lifestyle-fitness.jpg",
+    href: "/categories/sports",
+    span: "lg:col-span-1",
+  },
+  {
+    id: "weekend",
+    title: "Weekend",
+    description: "Outdoor-ready essentials for days off.",
+    image: "/banners/lifestyle-weekend.jpg",
+    href: "/categories/outdoor",
+    span: "lg:col-span-2",
+  },
+];
+
+export const whyBas = [
+  {
+    id: "1",
+    title: "Smart Selection",
+    description: "Products chosen for usefulness, not noise.",
+    icon: "spark",
+  },
+  {
+    id: "2",
+    title: "Everyday Value",
+    description: "Fair pricing on essentials that earn their keep.",
+    icon: "value",
+  },
+  {
+    id: "3",
+    title: "Easy Shopping",
+    description: "Clean navigation from browse to checkout.",
+    icon: "cart",
+  },
+  {
+    id: "4",
+    title: "Reliable Finds",
+    description: "Quality-checked items you can count on.",
+    icon: "check",
   },
 ];
 
@@ -43,75 +158,84 @@ export const features: Feature[] = [
     title: "Customer Support",
     description: "Our friendly team is available Mon–Fri to help with orders and questions.",
   },
-  {
-    id: "5",
-    icon: "star",
-    title: "Trusted Quality",
-    description: "Every product is carefully selected for quality, value, and reliability.",
-  },
 ];
 
 export const dealsEndTime = new Date(Date.now() + 1000 * 60 * 60 * 18).toISOString();
 
 export const homepageDealsSlugs = [
-  "wireless-earbuds",
-  "electric-kettle",
+  "modular-power-hub",
   "air-fryer",
-  "dog-bed",
+  "immersion-blender-pro",
   "bath-towel-set",
-  "sunglasses-classic",
+  "adjustable-kettlebell",
+  "compact-massage-gun",
 ] as const;
 
 export const homepageBestsellerSlugs = [
-  "wireless-earbuds",
-  "bluetooth-speaker",
+  "portable-ssd-drive",
+  "air-fryer",
+  "dual-monitor-riser",
   "bath-towel-set",
+  "retinol-renewal-cream",
   "yoga-mat",
-  "kids-learning-tablet",
-  "coffee-grinder",
   "dog-bed",
-  "electric-kettle",
+  "compression-packing-cubes",
 ] as const;
 
 export const homepageFeaturedSlugs = [
-  "wireless-earbuds",
-  "electric-kettle",
-  "bath-towel-set",
-  "kids-learning-tablet",
-  "standing-desk-lamp",
+  "modular-power-hub",
+  "portable-ssd-drive",
   "air-fryer",
+  "dual-monitor-riser",
+  "bath-towel-set",
+  "retinol-renewal-cream",
+  "kids-activity-table",
   "yoga-mat",
+  "rechargeable-camp-lantern",
   "dog-bed",
-  "coffee-grinder",
-  "bluetooth-speaker",
+  "compression-packing-cubes",
+  "compact-massage-gun",
+] as const;
+
+export const homepageSmartPickSlugs = [
+  "usb-c-multiport-dock",
+  "under-desk-cable-tray",
+  "hangable-toiletry-kit",
+  "weighted-sleep-mask",
 ] as const;
 
 export const homepageNewArrivalSlugs = [
-  "stem-robot-kit",
-  "vitamin-c-serum-set",
-  "baby-monitor",
-  "foam-roller",
+  "vacuum-food-sealer",
+  "dual-monitor-riser",
+  "automatic-soap-dispenser",
+  "facial-steam-spa",
+  "kids-activity-table",
+  "rechargeable-camp-lantern",
+  "modular-cat-tower",
+  "compression-packing-cubes",
+  "compact-massage-gun",
+  "magnetic-tile-builders",
 ] as const;
 
 export const promotionalBanner: PromoBanner = {
   id: "1",
-  title: "Upgrade Your Everyday Living",
+  title: "Upgrade Your Everyday Systems",
   description:
-    "Discover premium products for every room in your home, from smart electronics to comfortable essentials, all in one place.",
+    "From workspace clarity to travel-ready kits — practical products selected for modern living.",
   buttonText: "Shop Deals",
   buttonLink: "/shop?sale=true",
   image: "/banners/featured.jpg",
 };
 
 export const aboutSection = {
-  title: "Shopping Made Easy.",
+  title: "WHY BAS?",
   description:
-    "AAM Partners LLC brings together quality products across multiple categories, helping families find everything they need in one trusted online marketplace. We focus on affordability, reliability, and a smooth shopping experience from browsing to checkout.",
+    "BAS Dynamic Solutions LLC curates a broad marketplace of practical products and smart upgrades — so finding what you need feels fast, precise, and effortless.",
   checklist: [
-    "Wide selection across 12+ categories",
-    "Competitive prices on everyday essentials",
-    "Fast, reliable shipping nationwide",
-    "Dedicated customer support team",
+    "Smart Selection",
+    "Everyday Value",
+    "Easy Shopping",
+    "Reliable Finds",
   ],
   buttonText: "Learn More About Us",
   buttonLink: "/about",
@@ -119,9 +243,8 @@ export const aboutSection = {
 };
 
 export const featuredCollection = {
-  title: "Featured Products",
-  description:
-    "Hand-picked favorites across electronics, home, beauty, and more — everything you need in one marketplace.",
+  title: "FEATURED SYSTEM",
+  description: "Hand-selected products across categories — the BAS curated layer.",
   bannerImage: "/banners/featured.jpg",
   categorySlug: "electronics",
 };
@@ -130,13 +253,13 @@ export const bestSellerTabs = [
   { label: "All", slug: "all" },
   { label: "Electronics", slug: "electronics" },
   { label: "Home & Kitchen", slug: "home-kitchen" },
-  { label: "Beauty", slug: "beauty" },
-  { label: "Sports", slug: "sports-outdoors" },
+  { label: "Wellness", slug: "wellness" },
+  { label: "Travel", slug: "travel" },
 ];
 
 export const newsletter = {
-  title: "Get Exclusive Deals Before Everyone Else",
-  description: "Subscribe for discounts, new arrivals, and weekly offers.",
+  title: "STAY AHEAD OF THE NEXT FIND.",
+  description: "New products, smart upgrades and deals worth knowing about.",
   placeholder: "Enter your email address",
   buttonText: "Subscribe",
 };

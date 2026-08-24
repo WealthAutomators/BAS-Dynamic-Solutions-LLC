@@ -21,15 +21,16 @@ export function Newsletter() {
   return (
     <section className="py-12 md:py-16">
       <Container>
-        <div className="relative overflow-hidden rounded-xl px-6 py-12 text-center md:px-16 md:py-16">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary to-purple-900" />
-          <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/5" />
-          <div className="absolute -bottom-10 -left-10 h-32 w-32 rounded-full bg-accent/10" />
-          <div className="relative">
-            <h2 className="text-2xl font-semibold tracking-tight text-white md:text-3xl">{newsletter.title}</h2>
-            <p className="mx-auto mt-3 max-w-lg text-white/80">{newsletter.description}</p>
+        <div className="relative overflow-hidden rounded-[12px] bg-secondary px-6 py-12 md:px-16 md:py-16">
+          <div className="pointer-events-none absolute right-8 top-8 h-2 w-2 rounded-full bg-accent animate-pulse-dot" />
+          <div className="pointer-events-none absolute right-16 top-8 h-px w-20 bg-white/15" />
+          <div className="relative mx-auto max-w-2xl text-center">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-white md:text-3xl">
+              {newsletter.title}
+            </h2>
+            <p className="mx-auto mt-3 max-w-lg text-white/70">{newsletter.description}</p>
             {submitted ? (
-              <p className="mt-8 text-sm font-medium text-accent">Thank you for subscribing!</p>
+              <p className="mt-8 text-sm font-medium text-accent">You&apos;re on the list. Welcome aboard.</p>
             ) : (
               <form onSubmit={handleSubmit} className="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:flex-row">
                 <Input
@@ -38,9 +39,9 @@ export function Newsletter() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="flex-1 border-white/20 bg-white/10 text-white placeholder:text-white/50 backdrop-blur-sm"
+                  className="flex-1 border-white/15 bg-white/10 text-white placeholder:text-white/45"
                 />
-                <Button type="submit" size="lg" variant="accent" className="shrink-0">
+                <Button type="submit" size="lg" className="shrink-0 font-semibold">
                   {newsletter.buttonText}
                 </Button>
               </form>

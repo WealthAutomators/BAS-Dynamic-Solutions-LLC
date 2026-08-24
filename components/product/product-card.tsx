@@ -140,7 +140,7 @@ export const ProductCard = memo(function ProductCard({ product, className }: Pro
           <div className="mt-auto flex items-center gap-2">
             {hasDiscount ? (
               <>
-                <span className="text-sm font-semibold text-accent">{formatPrice(product.salePrice!)}</span>
+                <span className="text-sm font-semibold text-highlight">{formatPrice(product.salePrice!)}</span>
                 <span className="text-sm text-muted-foreground line-through">{formatPrice(product.price)}</span>
               </>
             ) : (

@@ -39,7 +39,7 @@ export function SmartPicks() {
           </p>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
           <motion.div
             className="relative min-h-[320px] overflow-hidden rounded-[12px] border border-border md:min-h-[420px]"
             initial={{ opacity: 0, x: -12 }}
@@ -66,11 +66,11 @@ export function SmartPicks() {
             </div>
           </motion.div>
 
-          <div className="flex flex-col gap-3">
+          <div className="flex min-w-0 flex-col gap-3">
             {picks.map((product, i) => (
               <motion.div
                 key={product.id}
-                className="flex items-center gap-4 rounded-[12px] border border-border bg-card p-3 transition-shadow hover:shadow-md"
+                className="flex min-w-0 items-center gap-3 sm:gap-4 rounded-[12px] border border-border bg-card p-3 transition-shadow hover:shadow-md"
                 initial={{ opacity: 0, x: 12 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}

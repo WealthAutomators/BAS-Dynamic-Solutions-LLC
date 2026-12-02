@@ -31,7 +31,7 @@ export default function AboutPage() {
               smart upgrades, and everyday essentials across home, work, travel, family, and beyond.
             </p>
             <p className="mt-4">
-              Based in Wichita, Kansas, we focus on modular selection, clear shopping experiences, and
+              We focus on modular selection, clear shopping experiences, and
               reliable finds that earn their place in daily life. Every product is chosen with purpose —
               usefulness first, noise last.
             </p>

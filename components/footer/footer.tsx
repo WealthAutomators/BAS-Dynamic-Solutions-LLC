@@ -23,11 +23,6 @@ export function Footer() {
               <a href={`mailto:${company.email}`} className="block transition-colors hover:text-primary">
                 {company.email}
               </a>
-              <p>
-                {company.address.street}
-                <br />
-                {company.address.city.toUpperCase()}, {company.address.state} {company.address.zip}
-              </p>
             </div>
           </div>
 

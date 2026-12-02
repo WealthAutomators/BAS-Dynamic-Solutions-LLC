@@ -43,14 +43,6 @@ const jsonLd = {
   email: company.email,
   url: "https://basdynamicsolutions.com",
   description: company.description,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: company.address.street,
-    addressLocality: company.address.city,
-    addressRegion: company.address.state,
-    postalCode: company.address.zip,
-    addressCountry: "US",
-  },
 };
 
 export default function RootLayout({

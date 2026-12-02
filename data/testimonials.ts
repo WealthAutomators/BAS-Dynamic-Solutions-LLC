@@ -6,7 +6,7 @@ export const testimonials: Testimonial[] = [
     name: "Priya N.",
     rating: 5,
     text: "We reach for the AeroPortable SSD 1TB around the house almost daily. Sturdy, easy to use, and shock-resistant shell turned out to be genuinely useful.",
-    location: "Wichita, KS",
+    location: "Austin, TX",
     product: "AeroPortable SSD 1TB",
   },
   {

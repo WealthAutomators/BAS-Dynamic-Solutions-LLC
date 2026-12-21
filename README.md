@@ -8,7 +8,6 @@ Built on the shared ecommerce engine (cart, wishlist, search, filters, product p
 
 - **Name:** BAS Dynamic Solutions LLC
 - **Email:** info@basdynamicsolutions.com
-- **Address:** 4601 E Douglas Ave Suite 150, Wichita, KS 67218
 
 ## Development
 
